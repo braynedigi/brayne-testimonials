@@ -80,9 +80,9 @@ This is the part worth reading before you install anything.
 
 | Block           | Type                                    | Renders                                                                        |
 | --------------- | --------------------------------------- | ------------------------------------------------------------------------------ |
-| Testimonials    | `justflows.brayne-testimonials.reviews` | Approved reviews in a grid, slider, or one feature quote; per-block tag filter |
-| Review form     | `justflows.brayne-testimonials.form`    | The public collection form, using the site's CAPTCHA                           |
-| Review activity | `justflows.brayne-testimonials.strip`   | Published this month and the average rating; empty when there is none          |
+| Testimonials    | `brayne.testimonials.reviews` | Approved reviews in a grid, slider, or one feature quote; per-block tag filter |
+| Review form     | `brayne.testimonials.form`    | The public collection form, using the site's CAPTCHA                           |
+| Review activity | `brayne.testimonials.strip`   | Published this month and the average rating; empty when there is none          |
 
 Three builder patterns (testimonial wall, hero quote, footer quote) reference
 these block types, so a new page can start from a composed layout.
@@ -123,7 +123,7 @@ names wins the cascade, site-wide. Two supported ways in:
 - **In a theme package**: declare the names you want to control in the theme
   manifest's `customize` section and they appear in the site's theme
   customizer; list them under `blockControls` for
-  `justflows.brayne-testimonials.reviews` and `.strip` to surface them as
+  `brayne.testimonials.reviews` and `.strip` to surface them as
   first-class per-block controls in the builder's Theme styling.
 - **Per block**: the builder's Theme styling writes overrides as inline
   custom properties on the block's root element, which the plugin's styles
@@ -245,9 +245,9 @@ same rows, so the two surfaces can never disagree about what is stored.
 From the workspace (the pnpm workspace resolves the plugin package):
 
 ```powershell
-pnpm --filter justflows.brayne-testimonials typecheck
-pnpm --filter justflows.brayne-testimonials test
-pnpm --filter justflows.brayne-testimonials build
+pnpm --filter brayne.testimonials typecheck
+pnpm --filter brayne.testimonials test
+pnpm --filter brayne.testimonials build
 ```
 
 Copy the built plugin into a JustFlows source checkout's `plugins/` folder so
@@ -256,7 +256,7 @@ through the admin API:
 
 ```
 GET  /api/plugins
-POST /api/plugins/justflows.brayne-testimonials/activate
+POST /api/plugins/brayne.testimonials/activate
 ```
 
 After changing the plugin's server code, rebuild (`pnpm --filter … build`)
@@ -272,11 +272,11 @@ session; anonymous callers get `403`.
 $origin = "http://localhost:3000"
 
 # Assets are served from the manifest's assets.dir
-Invoke-WebRequest "$origin/ext/justflows.brayne-testimonials/testimonials.js"
-Invoke-WebRequest "$origin/ext/justflows.brayne-testimonials/review-form.js"
+Invoke-WebRequest "$origin/ext/brayne.testimonials/testimonials.js"
+Invoke-WebRequest "$origin/ext/brayne.testimonials/review-form.js"
 
 # The admin app's own files answer only inside an admin session
-Invoke-WebRequest "$origin/ext/justflows.brayne-testimonials/admin/index.html"
+Invoke-WebRequest "$origin/ext/brayne.testimonials/admin/index.html"
 
 # CAPTCHA config for an anonymous visitor
 Invoke-WebRequest "$origin/api/brayne-testimonials/form-config"
@@ -301,7 +301,7 @@ Nothing in this repository publishes or pushes anything for you.
 
 ## Tests
 
-`pnpm --filter justflows.brayne-testimonials test` runs five suites:
+`pnpm --filter brayne.testimonials test` runs five suites:
 
 - `settings.test.ts` — every key's normalisation and bounds, defaults, and
   the partial-update rules the save route enforces.

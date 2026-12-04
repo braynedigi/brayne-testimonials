@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "type": "plugin",
-  "id": "justflows.brayne-testimonials",
+  "id": "brayne.testimonials",
   "apiNamespace": "brayne-testimonials",
   "name": "Brayne Testimonials",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "publisher": "Brayne",
   "license": "GPL-2.0-or-later",
   "engines": {
-    "justflows": ">=0.4.0 <0.5.0"
+    "justflows": ">=1.0.0 <2.0.0"
   },
   "description": "Collect customer reviews through a moderated form and display them as testimonial blocks: grid, slider, or feature quote, with optional star ratings, avatars, and an honest activity strip.",
   "author": "Brayne Smart solutions Corp",
@@ -85,15 +85,15 @@
   "assets": {
     "dir": "public",
     "blocks": {
-      "justflows.brayne-testimonials.reviews": {
+      "brayne.testimonials.reviews": {
         "scripts": ["testimonials.js"],
         "styles": ["testimonials.css"]
       },
-      "justflows.brayne-testimonials.form": {
+      "brayne.testimonials.form": {
         "scripts": ["review-form.js"],
         "styles": ["review-form.css"]
       },
-      "justflows.brayne-testimonials.strip": {
+      "brayne.testimonials.strip": {
         "styles": ["testimonials.css"]
       }
     }

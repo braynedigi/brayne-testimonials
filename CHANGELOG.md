@@ -5,6 +5,20 @@ All notable changes to **Brayne Testimonials** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.0] - 2026-12-04
+
+Publisher-namespace plugin ids and SDK 1.2.1.
+
+### Changed
+
+- **Plugin id renamed**: `justflows.brayne-testimonials` → `brayne.testimonials`, with block types `brayne.testimonials.reviews`, `.form`, and `.strip`. The `justflows.` namespace is reserved for official Justflows plugins; publisher namespaces provably identify the plugin's owner.
+- **SDK updated**: `@justflows/sdk` 0.1.9 → 1.2.1. The plugin-id validation now accepts any `<namespace>.<name>` id (previously `justflows.*` only).
+- **Engines**: `>=0.4.0 <0.5.0` → `>=1.0.0 <2.0.0`. Requires Justflows 1.0.0 or newer.
+
+### Note for existing installs
+
+Settings and data are stored under the old plugin id and won't carry over. Deactivate and remove `justflows.brayne-testimonials` from your site, then install `brayne.testimonials` as a new plugin.
+
 ## [0.6.0] - 2026-11-23
 
 The plugin belongs to the site, not just to its pages.
@@ -180,7 +194,7 @@ First release.
   average rating of approved, rated reviews, counted from approval dates.
   With nothing approved the strip renders nothing at all.
 - **Plugin-owned admin app** (`manifest.adminApp`) mounted by the host at
-  `/admin/plugins/justflows.brayne-testimonials`: a moderation inbox with
+  `/admin/plugins/brayne.testimonials`: a moderation inbox with
   filter tabs (pending, approved, featured, all) and stat tiles, one-click
   moderation actions, a full record editor with a star picker and per-field
   validation messages, tabbed settings, a collection link panel with copy, a

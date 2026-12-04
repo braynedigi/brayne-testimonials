@@ -18,10 +18,10 @@ import {
 
 describe("blocks", () => {
   it("declares the block types under the plugin id namespace", () => {
-    expect(TESTIMONIALS_BLOCK).toBe("justflows.brayne-testimonials.reviews");
-    expect(reviewFormBlock().type).toBe("justflows.brayne-testimonials.form");
+    expect(TESTIMONIALS_BLOCK).toBe("brayne.testimonials.reviews");
+    expect(reviewFormBlock().type).toBe("brayne.testimonials.form");
     expect(testimonialStripBlock().type).toBe(
-      "justflows.brayne-testimonials.strip",
+      "brayne.testimonials.strip",
     );
   });
 

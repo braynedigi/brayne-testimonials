@@ -693,7 +693,7 @@
       h("header", { class: "jbt-head" }, [
         h("div", {}, [
           h("h1", { text: t("inbox.title") }),
-          h("p", { class: "jbt-id", text: "justflows.brayne-testimonials" }),
+          h("p", { class: "jbt-id", text: "brayne.testimonials" }),
         ]),
         h("div", { class: "jbt-head-actions" }, [
           h(
@@ -1658,7 +1658,7 @@
     var changed = false;
     nodes.forEach(function (node) {
       if (node && typeof node === "object" && !Array.isArray(node)) {
-        if (node.type === "justflows.brayne-testimonials.reviews") {
+        if (node.type === "brayne.testimonials.reviews") {
           if (
             !node.props ||
             typeof node.props !== "object" ||

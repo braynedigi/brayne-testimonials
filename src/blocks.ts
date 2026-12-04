@@ -1,10 +1,10 @@
 /**
  * The three blocks Brayne Testimonials adds to the page builder.
  *
- * `justflows.brayne-testimonials.reviews` renders the curated reviews: grid,
+ * `brayne.testimonials.reviews` renders the curated reviews: grid,
  * slider, or one feature quote, in the cards, minimal, or quote style.
- * `justflows.brayne-testimonials.form` renders the public collection form.
- * `justflows.brayne-testimonials.strip` renders the honest activity strip.
+ * `brayne.testimonials.form` renders the public collection form.
+ * `brayne.testimonials.strip` renders the honest activity strip.
  *
  * The reviews and the strip's stats are render-time props: the plugin's
  * `content.blocks` pass injects them into the stored tree immediately before
@@ -31,9 +31,9 @@ import {
   toIntIn,
 } from "./settings.js";
 
-export const TESTIMONIALS_BLOCK = "justflows.brayne-testimonials.reviews";
-export const REVIEW_FORM_BLOCK = "justflows.brayne-testimonials.form";
-export const STRIP_BLOCK = "justflows.brayne-testimonials.strip";
+export const TESTIMONIALS_BLOCK = "brayne.testimonials.reviews";
+export const REVIEW_FORM_BLOCK = "brayne.testimonials.form";
+export const STRIP_BLOCK = "brayne.testimonials.strip";
 
 /**
  * Sample records for the builder preview, copied from the design file's own

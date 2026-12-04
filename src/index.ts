@@ -730,13 +730,13 @@ const brayneTestimonials: PluginModule = {
     id: PLUGIN_ID,
     apiNamespace: API_NAMESPACE,
     name: "Brayne Testimonials",
-    version: "0.6.0",
+    version: "0.7.0",
     description:
       "Collect customer reviews through a moderated form and display them as testimonial blocks: grid, slider, or feature quote, with optional star ratings, avatars, and an honest activity strip.",
     author: "Brayne Smart solutions Corp",
     homepage: "https://braynesmartsolutions.com",
     license: "GPL-2.0-or-later",
-    engines: { justflows: ">=0.4.0 <0.5.0" },
+    engines: { justflows: ">=1.0.0 <2.0.0" },
     permissions: ["admin:extend", "mail:send"],
     main: "index.js",
     registry: {
