@@ -4,7 +4,7 @@
   "id": "brayne.testimonials",
   "apiNamespace": "brayne-testimonials",
   "name": "Brayne Testimonials",
-  "version": "0.7.5",
+  "version": "0.7.6",
   "publisher": "Brayne Smart Solutions",
   "license": "GPL-2.0-or-later",
   "engines": {
@@ -17,7 +17,11 @@
     "commercialMarketplace": false,
     "listed": false,
     "free": true,
-    "comingSoon": true
+    "comingSoon": true,
+    "beta": false,
+    "category": "Marketing",
+    "tags": ["testimonials", "reviews", "social-proof"],
+    "screenshots": ["preview.png"]
   },
   "permissions": ["admin:extend", "mail:send"],
   "main": "index.js",

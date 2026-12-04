@@ -4,7 +4,7 @@ Collect customer reviews through a moderated form and show them as testimonial
 blocks on JustFlows pages: a grid, a slider, or one feature quote, with
 optional star ratings, avatars, and an honest activity strip.
 
-Built against JustFlows `>=0.4.0 <0.5.0` with `@justflows/sdk` v0.1.9.
+Built against JustFlows `>=1.0.0 <2.0.0` with `@justflows/sdk` ^1.2.1.
 
 ## What it does
 
@@ -180,7 +180,7 @@ brayne-testimonials/
   src/render.ts                     pure HTML renderer for the three blocks
   src/blocks.ts                     the three block definitions (schema, actions, previews)
   src/patterns.ts                   the three builder patterns
-  admin/index.html                  the plugin's admin app (no build step)
+  admin/index.html                  the plugin's static admin app
   admin/app.js                      inbox, editor, settings, collect panels
   admin/app.css                     admin-app styles, light + dark
   admin/locales/en.json             admin catalog (required by the SDK)
@@ -228,27 +228,30 @@ brayne-testimonials/
 
 The plugin's admin app runs in a same-origin iframe the host mounts for
 `manifest.adminApp` routes. It reads the admin theme, locale, and catalog
-URLs from the host over the admin-bridge `postMessage` protocol, reads the
-`jf_csrf` cookie itself, and calls only the plugin's own routes above. The
+URLs from the host through the official `@justflows/admin-bridge` client,
+reads the `jf_csrf` cookie itself, and calls only the plugin's own routes above. The
 host's generic plugin Settings page keeps working alongside it and writes the
 same rows, so the two surfaces can never disagree about what is stored.
 
 ## Requirements
 
-- JustFlows `>=0.4.0 <0.5.0`
+- JustFlows `>=1.0.0 <2.0.0`
 - No database migrations, no schema tables, no secrets, no env vars.
 - Email notifications use the host's `mail:send` capability; the plugin runs
   without it when no notification email is set.
 
 ## Develop
 
-From the workspace (the pnpm workspace resolves the plugin package):
+From this repository:
 
-```powershell
-pnpm --filter brayne.testimonials typecheck
-pnpm --filter brayne.testimonials test
-pnpm --filter brayne.testimonials build
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run build
 ```
+
+The build also copies the official admin bridge next to the static admin app.
 
 Copy the built plugin into a JustFlows source checkout's `plugins/` folder so
 the server discovers it, then activate at **Admin → Extensions → Plugins**, or
@@ -259,7 +262,7 @@ GET  /api/plugins
 POST /api/plugins/brayne.testimonials/activate
 ```
 
-After changing the plugin's server code, rebuild (`pnpm --filter … build`)
+After changing the plugin's server code, rebuild (`npm run build`)
 and restart the dev server so the compiled module reloads. The admin app's
 static files are re-read without a restart.
 
@@ -301,7 +304,7 @@ Nothing in this repository publishes or pushes anything for you.
 
 ## Tests
 
-`pnpm --filter brayne.testimonials test` runs five suites:
+`npm test` covers the plugin, including:
 
 - `settings.test.ts` — every key's normalisation and bounds, defaults, and
   the partial-update rules the save route enforces.

@@ -4,8 +4,6 @@ import type {
   PluginModule,
 } from "@justflows/sdk";
 import {
-  API_NAMESPACE,
-  PLUGIN_ID,
   SETTING_KEYS,
   buildSettings,
   validateSettingsUpdate,
@@ -30,7 +28,6 @@ import {
   type TestimonialRecord,
 } from "./records.js";
 import {
-  REVIEW_FORM_BLOCK,
   STRIP_BLOCK,
   TESTIMONIALS_BLOCK,
   reviewFormBlock,
@@ -38,6 +35,7 @@ import {
   testimonialsBlock,
 } from "./blocks.js";
 import { testimonialPatterns } from "./patterns.js";
+import { packageManifest } from "./package-manifest.js";
 
 /** The `ctx.data` collection every testimonial row lives in. */
 const COLLECTION = "records";
@@ -726,97 +724,7 @@ function toDisplayRecord(record: TestimonialRecord) {
 }
 
 const brayneTestimonials: PluginModule = {
-  manifest: {
-    id: PLUGIN_ID,
-    apiNamespace: API_NAMESPACE,
-    name: "Brayne Testimonials",
-    version: "0.7.5",
-    description:
-      "Collect customer reviews through a moderated form and display them as testimonial blocks: grid, slider, or feature quote, with optional star ratings, avatars, and an honest activity strip.",
-    author: "Brayne Smart solutions Corp",
-    homepage: "https://braynesmartsolutions.com",
-    license: "GPL-2.0-or-later",
-    engines: { justflows: ">=1.0.0 <2.0.0" },
-    permissions: ["admin:extend", "mail:send"],
-    main: "index.js",
-    registry: {
-      commercialMarketplace: false,
-      listed: false,
-      free: true,
-      comingSoon: true,
-    },
-    adminSection: {
-      label: "Testimonials",
-      icon: "\u2605",
-    },
-    adminMenu: [
-      {
-        id: "testimonials",
-        label: "Testimonials",
-        path: "",
-        icon: "\u2605",
-        domain: "plugin",
-        listed: true,
-      },
-    ],
-    adminApp: {
-      dir: "admin",
-      routes: [{ path: "", entry: "index.html", title: "Testimonials" }],
-      locales: { en: "locales/en.json" },
-    },
-    settingsSchema: {
-      notifyEmail: {
-        type: "string",
-        label: "Notification email",
-        description:
-          "Where new submissions are announced. Empty sends no email.",
-        default: "",
-      },
-      requireCaptcha: {
-        type: "boolean",
-        label: "Require CAPTCHA",
-        description:
-          "Uses the site's own configured CAPTCHA provider (Turnstile, hCaptcha, or reCAPTCHA). With no provider configured, submissions rely on moderation.",
-        default: true,
-      },
-      minRatingToDisplay: {
-        type: "select",
-        label: "Minimum star rating",
-        description:
-          "0 shows everything. When a minimum is set, unrated reviews are hidden from the site but stay visible in the inbox.",
-        default: "0",
-        options: [
-          { value: "0", label: "No minimum" },
-          { value: "1", label: "1 star and above" },
-          { value: "2", label: "2 stars and above" },
-          { value: "3", label: "3 stars and above" },
-          { value: "4", label: "4 stars and above" },
-          { value: "5", label: "5 stars only" },
-        ],
-      },
-      collectionUrl: {
-        type: "string",
-        label: "Reviews page address",
-        description:
-          "The page that holds the Review form block, so the admin can copy a shareable link.",
-        default: "",
-      },
-    },
-    assets: {
-      dir: "public",
-      blocks: {
-        [TESTIMONIALS_BLOCK]: {
-          scripts: ["testimonials.js"],
-          styles: ["testimonials.css"],
-        },
-        [REVIEW_FORM_BLOCK]: {
-          scripts: ["review-form.js"],
-          styles: ["review-form.css"],
-        },
-        [STRIP_BLOCK]: { styles: ["testimonials.css"] },
-      },
-    },
-  },
+  manifest: packageManifest,
 
   async activate(ctx: PluginContext) {
     ctx.logger.info("Brayne Testimonials activating");

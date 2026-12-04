@@ -1,7 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
-import { deepStrictEqual } from "node:assert";
 import { describe, expect, it } from "vitest";
 import { PluginManifestSchema } from "@justflows/sdk";
 import plugin from "../../src/index.js";
@@ -18,9 +17,8 @@ import { testimonialPatterns } from "../../src/patterns.js";
 
 /**
  * The manifest the host reads, the module the loader validates, and the
- * blocks the builder inserts all have to agree. The manifest copies are
- * compared field by field, the blocks' props are checked against the
- * inspector contract, and every file the manifest declares must exist.
+ * blocks the builder inserts all have to agree. Package-only metadata is
+ * removed before validation; the listing, assets, and version stay aligned.
  */
 
 const packageRoot = path.dirname(
@@ -36,35 +34,51 @@ function readJson(file: string): Record<string, unknown> {
 const fileManifest = readJson("justflows.json");
 const moduleManifest = plugin.manifest as unknown as Record<string, unknown>;
 
-const SHARED_FIELDS = [
-  "id",
-  "apiNamespace",
-  "name",
-  "version",
-  "license",
-  "description",
-  "engines",
-  "permissions",
-  "main",
-  "registry",
-  "settingsSchema",
-  "adminSection",
-  "adminMenu",
-  "adminApp",
-  "assets",
-] as const;
-
 describe("manifest", () => {
-  it("keeps justflows.json and the module manifest identical", () => {
-    const drifted: string[] = [];
-    for (const field of SHARED_FIELDS) {
-      try {
-        deepStrictEqual(moduleManifest[field], fileManifest[field]);
-      } catch {
-        drifted.push(field);
-      }
-    }
-    expect(drifted).toEqual([]);
+  it("derives the complete runtime manifest from the package manifest", () => {
+    const { schemaVersion, type, publisher, ...runtime } = fileManifest;
+    expect({ schemaVersion, type, publisher }).toEqual({
+      schemaVersion: 1,
+      type: "plugin",
+      publisher: "Brayne Smart Solutions",
+    });
+    expect(moduleManifest).toStrictEqual(runtime);
+  });
+
+  it("keeps the plugin ID and version aligned with npm and its lockfile", () => {
+    const pkg = readJson("package.json");
+    const lock = readJson("package-lock.json");
+    const packages = lock["packages"] as Record<string, unknown>;
+    expect(pkg).toMatchObject({
+      name: fileManifest["id"],
+      version: fileManifest["version"],
+    });
+    expect(lock).toMatchObject({
+      name: fileManifest["id"],
+      version: fileManifest["version"],
+    });
+    expect(packages[""]).toMatchObject({
+      name: fileManifest["id"],
+      version: fileManifest["version"],
+      devDependencies: pkg["devDependencies"],
+      peerDependencies: pkg["peerDependencies"],
+    });
+  });
+
+  it("declares complete registry metadata and a package-local preview", () => {
+    const registry = fileManifest["registry"];
+    expect(registry).toMatchObject({
+      commercialMarketplace: false,
+      listed: false,
+      free: true,
+      comingSoon: true,
+      beta: false,
+      category: expect.any(String),
+      tags: expect.arrayContaining(["testimonials"]),
+      screenshots: ["preview.png"],
+    });
+    expect(readFileSync(path.join(packageRoot, "preview.png")).subarray(0, 8))
+      .toEqual(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]));
   });
 
   it("satisfies the SDK schema the loader applies on activation", () => {
