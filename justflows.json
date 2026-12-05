@@ -4,7 +4,7 @@
   "id": "brayne.testimonials",
   "apiNamespace": "brayne-testimonials",
   "name": "Brayne Testimonials",
-  "version": "0.7.6",
+  "version": "0.7.7",
   "publisher": "Brayne Smart Solutions",
   "license": "GPL-2.0-or-later",
   "engines": {

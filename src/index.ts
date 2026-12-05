@@ -532,30 +532,43 @@ async function handleSubmit(ctx: PluginContext, req: PluginHttpRequest) {
   }
 
   const settings = await readSettings(ctx);
-  if (settings.requireCaptcha && ctx.captcha) {
-    const config = await ctx.captcha.config().catch(() => null);
-    if (config) {
-      const body =
-        req.body && typeof req.body === "object" && !Array.isArray(req.body)
-          ? (req.body as Record<string, unknown>)
-          : {};
-      const token =
-        typeof body["captchaToken"] === "string" ? body["captchaToken"] : "";
-      if (!token) {
-        return {
-          status: 400,
-          body: { error: "Complete the CAPTCHA first." },
-          cors: true,
-        };
-      }
-      const verified = await ctx.captcha.verify(token).catch(() => false);
-      if (!verified) {
-        return {
-          status: 400,
-          body: { error: "CAPTCHA verification failed. Try again." },
-          cors: true,
-        };
-      }
+  if (settings.requireCaptcha) {
+    /**
+     * The setting means "do not store a review until a provider says the
+     * visitor passed". A missing provider, a failed config lookup, or a
+     * thrown verify call used to fall through and store the review anyway.
+     */
+    const captcha = ctx.captcha;
+    const config = captcha
+      ? await captcha.config().catch(() => null)
+      : null;
+    if (!captcha || !config) {
+      return {
+        status: 400,
+        body: { error: "CAPTCHA is required but not available." },
+        cors: true,
+      };
+    }
+    const body =
+      req.body && typeof req.body === "object" && !Array.isArray(req.body)
+        ? (req.body as Record<string, unknown>)
+        : {};
+    const token =
+      typeof body["captchaToken"] === "string" ? body["captchaToken"] : "";
+    if (!token) {
+      return {
+        status: 400,
+        body: { error: "Complete the CAPTCHA first." },
+        cors: true,
+      };
+    }
+    const verified = await captcha.verify(token).catch(() => false);
+    if (!verified) {
+      return {
+        status: 400,
+        body: { error: "CAPTCHA verification failed. Try again." },
+        cors: true,
+      };
     }
   }
 
@@ -755,6 +768,18 @@ const brayneTestimonials: PluginModule = {
     }
 
     ctx.hooks.filter("content.blocks", hydrateBlocks(ctx));
+    /**
+     * The host's generic settings form writes straight to `ctx.settings` and
+     * never calls this plugin's admin route. Run the same validator so an
+     * email or page address that the admin screen would refuse is not stored.
+     * An invalid save stores nothing.
+     */
+    ctx.hooks.filter("plugin.settings.write", (values, context) => {
+      if (context.pluginId !== packageManifest.id) return values;
+      const checked = validateSettingsUpdate(values);
+      if (!checked.ok) return {};
+      return checked.values;
+    });
 
     ctx.logger.info("Brayne Testimonials activated");
   },
@@ -769,12 +794,7 @@ const brayneTestimonials: PluginModule = {
   },
 
   async deleteData(ctx: PluginContext) {
-    for (const collection of [COLLECTION, INVITATIONS]) {
-      const rows = await ctx.data.list<RawRecord>(collection);
-      for (const row of rows) {
-        await ctx.data.delete(collection, row.id);
-      }
-    }
+    await ctx.data.clear();
     ctx.logger.info(
       "Brayne Testimonials deleteData (records and invitations cleared)",
     );

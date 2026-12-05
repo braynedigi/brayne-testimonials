@@ -165,6 +165,7 @@ describe("validateSettingsUpdate", () => {
       '" onclick="1',
       "javascript:alert(1)",
       "no spaces allowed here",
+      "//other.example/reviews",
     ]) {
       const checked = validateSettingsUpdate({ collectionUrl: bad });
       expect(checked.ok).toBe(false);

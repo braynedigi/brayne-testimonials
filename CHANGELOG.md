@@ -5,6 +5,20 @@ All notable changes to **Brayne Testimonials** are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and
 this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.7.7] - 2026-12-05
+
+### Security
+
+- Image and collection addresses that start with `//` are refused. A second slash is a protocol-relative URL, so a stored value could load another site from a public page or from an invitation email.
+- When "require CAPTCHA" is on, a submission is stored only after the site's CAPTCHA provider verifies it. A missing provider or a failed lookup no longer lets the review through.
+- CSV export prefixes cells that start with `=`, `+`, `-`, or `@` so a review quote is text when the file is opened in a spreadsheet.
+
+### Changed
+
+- The generic admin settings form uses the same email and page-address checks as the plugin's own settings screen. An invalid save stores nothing.
+- Removing the plugin clears its stored data with `ctx.data.clear()`.
+- Removed the unused `vendor/` SDK tarballs and `pnpm-lock.yaml`. The SDK and admin bridge come from the npm registry.
+
 ## [0.7.0] - 2026-12-04
 
 Publisher-namespace plugin ids and SDK 1.2.1.
