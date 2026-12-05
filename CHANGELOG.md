@@ -18,6 +18,7 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 - The generic admin settings form uses the same email and page-address checks as the plugin's own settings screen. An invalid save stores nothing.
 - Removing the plugin clears its stored data with `ctx.data.clear()`.
 - Removed the unused `vendor/` SDK tarballs and `pnpm-lock.yaml`. The SDK and admin bridge come from the npm registry.
+- The marketplace listing is public: `listed` is true and `comingSoon` is false.
 
 ## [0.7.0] - 2026-12-04
 

@@ -69,9 +69,9 @@ describe("manifest", () => {
     const registry = fileManifest["registry"];
     expect(registry).toMatchObject({
       commercialMarketplace: false,
-      listed: false,
+      listed: true,
       free: true,
-      comingSoon: true,
+      comingSoon: false,
       beta: false,
       category: expect.any(String),
       tags: expect.arrayContaining(["testimonials"]),
