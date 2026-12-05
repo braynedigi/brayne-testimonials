@@ -114,6 +114,7 @@ describe("validateRecord", () => {
       '" onerror="alert(1)',
       "javascript:alert(1)",
       "media/a.png",
+      "//cdn.example.com/a.png",
     ]) {
       const checked = validateRecord({ avatarUrl: bad });
       expect(checked.ok).toBe(false);
@@ -469,6 +470,11 @@ describe("toCsv", () => {
       }),
     ]);
     expect(csv).toContain('"Great work, honestly ""the best""\nSecond line."');
+  });
+
+  it("prefixes spreadsheet formula characters so a quote stays text", () => {
+    const csv = toCsv([record({ quote: '=HYPERLINK("https://evil.example")' })]);
+    expect(csv).toContain(`"'=HYPERLINK(""https://evil.example"")"`);
   });
 
   it("keeps the trash state honest in the export", () => {

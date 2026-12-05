@@ -65,8 +65,11 @@ export interface RawSettings {
 const EMAIL_MAX = 200;
 const URL_MAX = 500;
 const MIN_RATINGS = ["0", "1", "2", "3", "4", "5"] as const;
-/** A same-origin path or an absolute address, never script or quote tricks. */
-const COLLECTION_URL_RE = /^(?:https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*)$/;
+/**
+ * A same-origin path or an absolute http(s) address. A second leading slash
+ * is a protocol-relative URL and is refused, as is a backslash.
+ */
+const COLLECTION_URL_RE = /^(?:https?:\/\/[^\s"'<>\\]+|\/(?!\/)[^\s"'<>\\]*)$/;
 
 /**
  * The `settingsSchema` defaults from `justflows.json`, applied for keys no one
