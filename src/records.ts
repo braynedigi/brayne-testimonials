@@ -27,7 +27,11 @@ const STATUS_VALUES = ["pending", "approved", "trash"] as const;
 const SOURCE_VALUES = ["form", "manual"] as const;
 const ISO_RE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?Z$/;
 const RECORD_ID_RE = /^[a-z0-9][a-z0-9_-]{0,79}$/;
-const AVATAR_URL_RE = /^(?:https?:\/\/[^\s"'<>]+|\/[^\s"'<>]*)$/;
+/**
+ * An absolute http(s) address, or a site path. A second leading slash is a
+ * protocol-relative URL (`//other.example`) and is refused, as is a backslash.
+ */
+const AVATAR_URL_RE = /^(?:https?:\/\/[^\s"'<>\\]+|\/(?!\/)[^\s"'<>\\]*)$/;
 const YOUTUBE_WATCH_RE =
   /^https:\/\/www\.youtube\.com\/watch\?v=([A-Za-z0-9_-]{6,20})/;
 const YOUTUBE_SHORT_RE = /^https:\/\/youtu\.be\/([A-Za-z0-9_-]{6,20})/;
@@ -852,8 +856,13 @@ const CSV_COLUMNS = [
 
 /** One CSV cell, RFC 4180: quotes doubled, always quoted when it matters. */
 function csvCell(value: string): string {
-  if (/[",\r\n]/.test(value)) return `"${value.replace(/"/g, '""')}"`;
-  return value;
+  /**
+   * A cell that starts with a spreadsheet formula character is a formula when
+   * the owner opens the export. Prefix it so the sheet treats it as text.
+   */
+  const text = /^[=+\-@]/.test(value) ? `'${value}` : value;
+  if (/[",\r\n]/.test(text)) return `"${text.replace(/"/g, '""')}"`;
+  return text;
 }
 
 /**
